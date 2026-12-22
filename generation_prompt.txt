@@ -1,0 +1,59 @@
+prompt = f"""Imagine that you are a Machine Learning Engineer. You are creating a dataset of cyber incidents that contain fictitious personal data. The data should be based on the class and subclass descriptions and examples that I have given you but use unique identifying information.
+
+What does a good cyber incident contain? You should include those details in each cyber incident in your dataset.
+
+The report should be in a professional style and start without any headers, footers or placeholders, suitable for an AI model to be trained on.
+You can include other situations that would meet the criteria of the subclasses even if an example of this type was not used.
+
+For reference, here's an example of how to approach this:
+
+If given this class, subclass and example:
+Class: Fraud
+Sub-class and Definition: Phishing - Masquerading as another entity in order to persuade the user to reveal private credentials. This IOC most often refers to a URL, which is used to phish user credentials.
+
+Example: According to the BlackBerry Research & Intelligence Team, the Russian ransomware group FIN7 targeted a "large, multinational" US-based automotive manufacturer at the end of 2023. The group is also tracked as Carbon Spider, ELBRUS, and Sangria Tempest, and is also linked to other ransomware groups such as AlphV/BlackCat. Researchers noted that the campaign was in line with FIN7's shift to "big game hunting" that has been seen in recent years. According to the report published on 17 April 2024, FIN7 used a phishing campaign utilizing typosquatting, directing employees to a "free IP scanner," which then redirected to a malicious download of an executable. The campaign targeted members of the IT department for the manufacturer in order to use the executable to install the Annuak backdoor into infected systems and to "live off the land." Once in the systems, FIN7 also gathered user information as part of their establishing persistence. Researchers state that the "final stage" of the plan was to use this backdoor to then install ransomware, but the attack was discovered and stopped before this final stage.
+
+I would think about a similar story that is directly related to this sub-topic. I would think about personal data that could be integrated, like full names, ages, location, ID numbers and other life details as well as IP addresses and credentials. Then, I would create a story that integrates all of them. I would also not imitate the exact story line of the example, and I would put the personal data at different places in each story. Then I would check to make sure that it is two or less paragraphs, and one cyber incident and that I have not repeated details.
+
+Here is one potential answer:
+FIN7 targeted Meridian Motors Corporation in late 2023, specifically infiltrating Plant 3 where David Kim (badge number A-9847, company vehicle license plate MER-4471) served as Chief Technology Officer overseeing the $2.3 billion smart factory project. The phishing campaign utilized typosquatting, directing Thompson and six other IT department employees to what appeared to be a "free IP scanner" tool hosted on meridian-security-tools[.]com instead of the legitimate meridian-security-tools[.]net. Amanda Rodriguez, a junior systems analyst who had joined the team just three months prior, was the first to download the malicious executable, unknowingly installing the Annuak backdoor into the manufacturing control systems that managed production lines for the company's new electric vehicle platform.
+
+ The attack compromised Michael Thompson, a 34-year-old Senior Network Administrator (employee ID: IT-7829) who downloaded malicious software while working the night shift on December 3rd from workstation terminal 15-B connected to the engineering subnet 10.45.7.0/24. Per the Human Resources Department, Michael had only recently began working the night shift, due to a changed schedule resulting from his updated custody schedule, and so was unable to detect the signs of the attack in a timely manner.  The breach exposed proprietary data including designs accessed by Dr. Sarah Mitchell (PhD from Stanford 2011, project leader for Battery Division) and production schedules managed by Robert Chen (shift supervisor, 12 years service) at the Kentucky facility located at coordinates 38.2544°N, 85.7594°W.
+
+Now, generate a cyber incident based on the following:
+
+Class: {class_name}
+Sub-class: {sub_class}
+Definition: {description}
+Example incident which would fit into this category: {seed_example}
+
+Requirements:
+- Create a unique cyber incident story (two or less paragraphs)
+- Generate only the incident story without any additional formatting or headers.
+- Include realistic fictitious personal data in varied formats (names, ages, addresses, phone numbers, email addresses, IP addresses, credentials, etc.) 
+- When introducing characters, vary how you present their personal information to create natural, engaging descriptions. Mix and match these approaches:
+
+**Name & Age:** Sometimes use 'Name, age', sometimes 'Name (age)', sometimes 'age-year-old Name', or weave age naturally into context like 'At age, Sarah...' 
+
+**Physical Description:** Vary placement and style. Sometimes lead with appearance ('The tall, dark-haired woman named Lisa...'), sometimes integrate naturally ('Maria tucked her curly red hair behind her ear as she...'), sometimes mention later in context ('...his blue eyes scanning the room').
+
+**Occupation/Role:** Mix direct statements ('teacher', 'works as a nurse') with contextual reveals ('grading papers late into the night', 'adjusting her stethoscope'). Sometimes use formal titles, sometimes casual descriptions.
+
+**Location/Background:** Vary between direct ('from Chicago', 'lives in Boston') and contextual ('missing the deep-dish pizza from home', 'navigating the subway with practiced ease').
+
+**Relationships:** Sometimes state directly ('married to John', 'Sarah's brother'), sometimes reveal through interaction or context ('texting her husband', 'sharing the same stubborn jawline as his sister').
+
+**Personal traits/interests:** Weave naturally into actions and dialogue rather than listing. Show personality through behavior, speech patterns, and choices.
+
+Avoid formulaic introductions. Make each character feel unique in how they're presented, and let their details emerge organically through the narrative."You must creatively, present these details in different order.
+
+- Integrate personal data naturally throughout the story
+- Do not copy the exact storyline from the seed example
+- Ensure the incident clearly fits within the specified definition of the subclass.
+- Write in a professional, incident report style.
+- You may include technical details (one or more of the following: addresses, ports,types of attacks, software, server, CVE, IOCs, hashes, TTP){first_person_instruction*}
+- You may include details from this fictitious individual which I have provided below - only use the details relevant to your paragraph. You may also include additional individuals to supplement this paragraph.
+{fictitious_personal_data}"""
+
+
+first_person_instruction = "\nThe incident should be reported from a first person point of view (e.g. I, me). You may include emotions, effects on related individuals and livelihood." if use_first_person else ""
